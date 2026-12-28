@@ -18,7 +18,8 @@
     <link>{{ .Permalink }}</link>
     <description>Recent content {{ if ne .Title site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ site.Title }}</description>
     <generator>Hugo</generator>
-    <language>{{ site.Language.Locale }}</language>
+    {{- /* hardcoded: site.Language.Locale does not exist in the older Hugo that Cloudflare Pages builds with */}}
+    <language>en-us</language>
     {{- with site.Copyright }}
     <copyright>{{ . }}</copyright>
     {{- end }}
@@ -34,7 +35,7 @@
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       <guid>{{ .Permalink }}</guid>
-      <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+      <description>{{ .Content | html }}</description>
     </item>
     {{- end }}
   </channel>
